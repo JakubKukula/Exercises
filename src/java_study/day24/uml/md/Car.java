@@ -12,10 +12,6 @@ public class Car extends Vehicle {
         this.seats = sitsPlace;
     }
 
-    public double calculatePrice() {
-        return seats > 5 ? seats * 10 - 50 : 0;
-    }
-
     public int getSeats() {
         return seats;
     }

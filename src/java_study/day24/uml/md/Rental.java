@@ -12,16 +12,17 @@ public class Rental {
     }
 
     public List<Vehicle> carsWithSeats(int seats) {
-        if (seats < 2 || seats > 9){
-            throw new IllegalArgumentException("We dont have car with " + seats + " seats");
-        }
         List<Vehicle> result = new ArrayList<>();
-        for (Vehicle vehicle : vehicleList) {
-            if (vehicle instanceof Car car && car.getSeats() == seats) {
-                result.add(vehicle);
+        if (seats > 2 && seats < 9) {
+            for (Vehicle vehicle : vehicleList) {
+                if (vehicle instanceof Car car && car.getSeats() > seats) {
+                    result.add(vehicle);
+                }
             }
+            return result;
+        } else {
+           return result;
         }
-        return result;
     }
 
     public Vehicle cheapest() {
@@ -43,7 +44,7 @@ public class Rental {
         }
         double result = 0;
         for (Vehicle vehicle : vehicleList) {
-            result += vehicle.pricePerHour();
+            result += vehicle.pricePerHour() * hour;
         }
         return result;
     }
