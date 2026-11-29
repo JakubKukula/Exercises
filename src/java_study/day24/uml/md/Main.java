@@ -1,6 +1,8 @@
 package java_study.day24.uml.md;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Main {
@@ -111,5 +113,32 @@ Na diagramie UML: co znaczy - / total: double? A co Order * ────── 1
 pole prywatne coś jak counter. klient może mieć wiele zamówien a zamówienie jest przypisane do jednego klienta
 
          */
+//Część C: zadanie z kodem (25 min)
+//
+//Wypożyczalnia pojazdów
+
+        Bike b = new Bike("Kross");
+        Scooter s = new Scooter("Xiaomi");
+        Car c1 = new Car("Octavia", 5);
+        Car c2 = new Car("Sharan", 7);
+
+        System.out.println(b.getId() + " " + c2.getId());          // 1 4
+        System.out.println(c1.pricePerHour());                      // 30.0
+        System.out.println(c2.pricePerHour());                      // 50.0
+        System.out.println(c2);                                     // 4 Sharan 7
+
+        List<Vehicle> vehicles = new ArrayList<>(List.of(b, s, c1, c2));
+        Rental rental = new Rental(vehicles);
+        vehicles.clear();                                           // czyszczę listę z main
+        System.out.println(rental.totalCost(2));                    // 93
+        System.out.println(rental.cheapest());                      // 1 Kross
+        System.out.println(rental.carsWithSeats(6));                // []
+        //System.out.println(rental.carsWithSeats(10));               // wyjątek miejsc siedzącycj jest od 2 do 9
+        System.out.println(new Rental(new ArrayList<>()).cheapest());   // null
+
+// rental.totalCost(-1)        → ?   (wyjątek czy błąd kompilacji?) wyjątek
+// new Car("Fiat", 10)         → ? wyjątek
+// new Bike(" ")               → ? wyjatek
+// new Vehicle("X")            → ? błąd kompilacji
     }
 }

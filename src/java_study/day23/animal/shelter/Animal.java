@@ -1,7 +1,7 @@
 package java_study.day23.animal.shelter;
 
-public abstract class Animal { // żeby inne klasy mogły dziedziczyć pola jak i metody z tej klasy i nie pisać w każdej
-    // klasie pól name czy age
+public abstract class Animal { // klasa animal jest abstract ponieważ nie istnieje coś takiego jak zwierze. Jest konkretne
+    // zwierzę np. kot czy pies. Pisząć Burek 8 nie wiemy czy to pies czy kot czy żółw.
 
     private String name;
     private int age;
