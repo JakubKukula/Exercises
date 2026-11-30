@@ -25,9 +25,11 @@ public class Member {
         if (item == null) {
             throw new IllegalArgumentException("Item cannot be null");
         }
-        if (itemList.size() < 3 && item.isAvailable()) {
+        if (itemList.contains(item)){
+            return true;
+        }
+        if (item.assignTo(this)) {
             itemList.add(item);
-            item.setAvailable(false);
             return true;
         }
         return false;
@@ -39,7 +41,7 @@ public class Member {
         }
         if (itemList.contains(item)) {
             itemList.remove(item);
-            item.setAvailable(true);
+            item.returnItem();
             return true;
         }
         return false;

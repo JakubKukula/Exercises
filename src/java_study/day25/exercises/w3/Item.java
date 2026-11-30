@@ -4,7 +4,7 @@ public abstract class Item {
 
     private String title;
     private final int uniqueNumber;
-    private boolean available;
+    private Member member;
     private static int number = 1;
 
     public Item(String title) {
@@ -12,7 +12,6 @@ public abstract class Item {
             throw new IllegalArgumentException("Title cannot be null or empty");
         }
         this.title = title;
-        this.available = true;
         this.uniqueNumber = number;
         number++;
     }
@@ -20,11 +19,27 @@ public abstract class Item {
     public abstract double penaltyLate(int day);
 
     public boolean isAvailable() {
-        return available;
+        return member == null;
     }
 
-    public void setAvailable(boolean available) {
-        this.available = available;
+    public boolean assignTo(Member m) {
+        if (member != null) {
+            return false;
+        }
+        if (m.getItemList().size() == 3) {
+            return false;
+        }
+        member = m;
+        m.borrow(this);
+        return true;
+    }
+
+    public void returnItem() {
+        member = null;
+    }
+
+    public Member getMember() {
+        return member;
     }
 
     public String getTitle() {
