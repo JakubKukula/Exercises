@@ -41,7 +41,7 @@ public class Member {
         }
         if (itemList.contains(item)) {
             itemList.remove(item);
-            item.returnItem();
+            item.returnItem(this);
             return true;
         }
         return false;

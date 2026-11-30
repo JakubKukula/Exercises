@@ -23,19 +23,31 @@ public abstract class Item {
     }
 
     public boolean assignTo(Member m) {
+
         if (member != null) {
             return false;
         }
         if (m.getItemList().size() == 3) {
             return false;
         }
+        if (member == m) {
+            return true;
+        }
         member = m;
         m.borrow(this);
         return true;
     }
 
-    public void returnItem() {
-        member = null;
+    public boolean returnItem(Member m) {
+        if (m == null){
+            throw new IllegalArgumentException("Member cannot be null");
+        }
+        if (member == m){
+            member = null;
+            m.returnItem(this);
+            return true;
+        }
+        return false;
     }
 
     public Member getMember() {
