@@ -15,7 +15,7 @@ public class Rental {
         List<Vehicle> result = new ArrayList<>();
         if (seats > 2 && seats < 9) {
             for (Vehicle vehicle : vehicleList) {
-                if (vehicle instanceof Car car && car.getSeats() > seats) {
+                if (vehicle instanceof Car car && car.getSeats() >= seats) {
                     result.add(vehicle);
                 }
             }

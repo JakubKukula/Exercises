@@ -54,17 +54,13 @@ public class Main {
 
     public static String firstError(List<String> lines) {
         for (String line : lines) {
-            String[] split = line.split(" ");
-            if (split[1].equals("ERROR")) {
-                String result = "";
-                for (int i = 2; i < split.length; i++) {
-                    result += split[i] + " ";
+            if (isValid(line)) {
+                String[] split = line.split(" ",3);
+                if (split[1].equals("ERROR")) {
+                    return split[2];
                 }
-                return result.trim();
             }
         }
         return null;
     }
-
-
 }

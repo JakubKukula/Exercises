@@ -14,13 +14,19 @@ public class Main {
         average(new int[]{4, 7});                              // → ?
     }
 
+    public static boolean isValid(int grade) {
+        return grade > 0 && grade <= 6;
+    }
+
     public static double average(int[] grades) {
         if (grades == null || grades.length == 0) {
             return 0;
         }
         double sum = 0;
         for (int grade : grades) {
-            sum += grade;
+            if (isValid(grade)) {
+                sum += grade;
+            }
         }
         return sum / grades.length;
     }
@@ -31,7 +37,7 @@ public class Main {
         }
         int count = 0;
         for (int value : grades) {
-            if (value == grade) {
+            if (isValid(value) && value == grade) {
                 count++;
             }
         }
@@ -45,7 +51,7 @@ public class Main {
         int longestLength = 0;
         int length = 0;
         for (int i = 0; i < grades.length; i++) {
-            if (grades[i] >= 2) {
+            if (isValid(grades[i]) && grades[i] >= 2) {
                 length++;
                 if (length > longestLength) {
                     longestLength = length;

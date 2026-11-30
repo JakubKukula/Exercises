@@ -4,12 +4,12 @@ public class Car extends Vehicle {
 
     private final int seats;
 
-    public Car(String model, int sitsPlace) {
+    public Car(String model, int seats) {
         super(model);
-        if (sitsPlace < 2) {
+        if (seats < 2 || seats > 9) {
             throw new IllegalArgumentException("Wrong sits place");
         }
-        this.seats = sitsPlace;
+        this.seats = seats;
     }
 
     public int getSeats() {
