@@ -14,6 +14,7 @@ public abstract class Item {
         this.title = title;
         this.available = true;
         this.uniqueNumber = number;
+        number++;
     }
 
     public abstract double penaltyLate(int day);

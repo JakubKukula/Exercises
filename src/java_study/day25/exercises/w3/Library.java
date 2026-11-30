@@ -1,15 +1,17 @@
 package java_study.day25.exercises.w3;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Library {
 
     private List<Member> memberList = new ArrayList<>();
     private List<Item> itemList = new ArrayList<>();
 
-    public List<Member> whoRentSomething() {
-        List<Member> result = new ArrayList<>();
+    public Set<Member> whoRentSomething() {
+        Set<Member> result = new HashSet<>();
         for (Member member : memberList) {
             if (!member.getItemList().isEmpty()) {
                 result.add(member);
@@ -38,49 +40,47 @@ public class Library {
 
     public boolean rentItem(Item item, Member member) {
         if (!itemList.contains(item)) {
-            System.out.println(item + " do not exist in library");
             return false;
         }
         if (!memberList.contains(member)) {
-            System.out.println("Member do not attend to our Library");
             return false;
         }
-        if (item.isAvailable()) {
-            if (member.addItem(item)) {
-                item.setAvailable(false);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public boolean refoundItem(Item item, Member member) {
-        if (!itemList.contains(item)) {
-            return false;
-        }
-        if (!member.refoundItem(item)) {
-            item.setAvailable(true);
+        if (member.borrow(item)) {
             return true;
         }
         return false;
     }
 
-    public void addMember(Member member) {
-        if (!member.isAttendToLibrary()) {
-            memberList.add(member);
-            member.setAttendToLibrary(true);
-        } else {
-            System.out.println(member + " attend to another library");
+    public boolean returnItem(Item item, Member member) {
+        if (!itemList.contains(item)) {
+            return false;
         }
+        if (member.returnItem(item)) {
+            return true;
+        }
+        return false;
     }
 
-    public void deleteMember(Member member) {
-        if (!member.isAttendToLibrary()) {
-            System.out.println(member + " do not attend to any library");
-        } else {
-            memberList.remove(member);
-            member.setAttendToLibrary(false);
+    public boolean addMember(Member member) {
+        if (member == null) {
+            throw new IllegalArgumentException("Member cannot be null");
         }
+        if (!memberList.contains(member)) {
+            memberList.add(member);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean deleteMember(Member member) {
+        if (member == null) {
+            throw new IllegalArgumentException("Member cannot be null");
+        }
+        if (memberList.contains(member)) {
+            memberList.remove(member);
+            return true;
+        }
+        return false;
     }
 
     public void addItem(Item item) {
