@@ -1,6 +1,5 @@
 package bank;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -24,6 +23,9 @@ public class Client {
             throw new IllegalArgumentException("Wrong pesel");
         }
         this.pesel = pesel;
+        if (address == null || address.isBlank()){
+            throw new IllegalArgumentException("Address cannot be null or empty");
+        }
         this.address = address;
     }
 
@@ -84,7 +86,7 @@ public class Client {
         if (fullName == null || fullName.isBlank()){
             throw new IllegalArgumentException("Full name cannot be null or empty");
         }
-        Pattern pattern = Pattern.compile("[A-Z][a-z]+ [A-Z][a-z]+(( |-)[A-Z][a-z]+)?");
+        Pattern pattern = Pattern.compile("\\p{Lu}\\p{Ll}+ \\p{Lu}\\p{Ll}+(( |-)\\p{Lu}\\p{Ll}+)?");
         if (!pattern.matcher(fullName).matches()) {
             throw new IllegalArgumentException("Wrong name entered");
         }
@@ -96,7 +98,7 @@ public class Client {
     }
 
     public boolean isPeselValid(String pesel) {
-        if (pesel == null || !pesel.matches("\\\\d{2}\\\\d{2}(0[1-9]|[12]\\\\d|3[01])\\\\d{5}")) {
+        if (pesel == null || !pesel.matches("\\d{2}\\d{2}(0[1-9]|[12]\\d|3[01])\\d{5}")) {
             return false;
         }
         int sum = 0;

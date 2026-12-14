@@ -7,6 +7,8 @@ public class Account {
 
     private static final BigDecimal INTEREST_RATE = new BigDecimal("0.145");
     private static final BigDecimal SAVINGS_RATE = new BigDecimal("0.03");
+    private static final BigDecimal RICH_THRESHOLD = new BigDecimal("10000");
+    private static final BigDecimal MONTHS = new BigDecimal("12");
 
     private final Client client;
     private BigDecimal balance;
@@ -20,9 +22,9 @@ public class Account {
             throw new IllegalArgumentException("Client not exist");
         }
         this.client = client;
-        this.balance = new BigDecimal("0");
-        if (debtLimit.signum() < 0){
-            throw new IllegalArgumentException("Enter limit without minus");
+        this.balance = BigDecimal.ZERO;
+        if (debtLimit == null || debtLimit.signum() < 0) {
+            throw new IllegalArgumentException("Debt limit cznnot be null or enter with minus");
         }
         this.debtLimit = debtLimit;
         this.accountNumber = generateAccountNumber(accountNumberCounter);
@@ -32,33 +34,36 @@ public class Account {
 
     public void deposit(BigDecimal b) {
         validateAmount(b);
-        balance = balance.add(b);
+        if (b.stripTrailingZeros().scale() > 2){
+            throw new IllegalArgumentException("Amount must have at most 2 digits before the decimal point");
+        }
+        balance = balance.add(b.stripTrailingZeros());
         transactionCount++;
         System.out.println("Deposit success");
 
     }
 
-    public void withdraw(BigDecimal b) {
+    public boolean withdraw(BigDecimal b) {
         validateAmount(b);
         if (balance.subtract(b).compareTo(debtLimit.negate()) >= 0) {
             balance = balance.subtract(b);
             transactionCount++;
-            System.out.println("Withdraw success");
-        } else {
-            System.out.println("Not enough money in your account");
+            return true;
         }
+        return false;
+
     }
 
     public void interestCalculation() {
         BigDecimal rate;
         if (balance.signum() < 0) {
             rate = INTEREST_RATE;
-        } else if (balance.compareTo(new BigDecimal("10000")) > 0) {
+        } else if (balance.compareTo(RICH_THRESHOLD) > 0) {
             rate = SAVINGS_RATE;
         } else {
             return;
         }
-        BigDecimal interest = balance.multiply(rate).divide(new BigDecimal("12"), 2, RoundingMode.HALF_UP);
+        BigDecimal interest = balance.multiply(rate).divide(MONTHS, 2, RoundingMode.HALF_UP);
         balance = balance.add(interest);
     }
 
@@ -104,6 +109,6 @@ public class Account {
 
     @Override
     public String toString() {
-        return client + " " + balance;
+        return client + " " + balance + " " + maskAccountNumber();
     }
 }
