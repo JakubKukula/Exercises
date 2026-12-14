@@ -1,4 +1,4 @@
-package course.java.pl.big.numbers.bank;
+package bank;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -67,12 +67,9 @@ public class Client {
     }
 
     public List<Account> findAccountWithNegativeBalance() {
-        if (accountList.isEmpty()) {
-            throw new IllegalStateException("You don't have any accounts");
-        }
         List<Account> result = new ArrayList<>();
         for (Account account : accountList) {
-            if (account.getBalance().compareTo(new BigDecimal("0")) < 0) {
+            if (account.getBalance().signum() < 0) {
                 result.add(account);
             }
         }
@@ -84,7 +81,10 @@ public class Client {
     }
 
     public void setFullName(String fullName) {
-        Pattern pattern = Pattern.compile("[A-Z][a-z]+ [A-Z][a-z]+(( |-)[A-Z][a-z]+)");
+        if (fullName == null || fullName.isBlank()){
+            throw new IllegalArgumentException("Full name cannot be null or empty");
+        }
+        Pattern pattern = Pattern.compile("[A-Z][a-z]+ [A-Z][a-z]+(( |-)[A-Z][a-z]+)?");
         if (!pattern.matcher(fullName).matches()) {
             throw new IllegalArgumentException("Wrong name entered");
         }
@@ -92,11 +92,11 @@ public class Client {
     }
 
     public String getPesel() {
-        return pesel.substring(0, 7) + "*".repeat(5);
+        return pesel.substring(0, 6) + "*".repeat(5);
     }
 
     public boolean isPeselValid(String pesel) {
-        if (pesel == null || !pesel.matches("\\d{11}")) {
+        if (pesel == null || !pesel.matches("\\\\d{2}\\\\d{2}(0[1-9]|[12]\\\\d|3[01])\\\\d{5}")) {
             return false;
         }
         int sum = 0;
@@ -123,6 +123,6 @@ public class Client {
 
     @Override
     public String toString() {
-        return fullName + address;
+        return fullName + " " + address;
     }
 }

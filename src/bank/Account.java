@@ -1,40 +1,46 @@
-package course.java.pl.big.numbers.bank;
+package bank;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class Account {
 
     private static final BigDecimal INTEREST_RATE = new BigDecimal("0.145");
+    private static final BigDecimal SAVINGS_RATE = new BigDecimal("0.03");
 
     private final Client client;
     private BigDecimal balance;
     private BigDecimal debtLimit;
     private final String accountNumber;
-    private static int accountNumberCounter;
+    private static int accountNumberCounter = 1;
     private int transactionCount;
 
-    public Account(Client client, String debtLimit) {
+    public Account(Client client, BigDecimal debtLimit) {
         if (client == null) {
             throw new IllegalArgumentException("Client not exist");
         }
         this.client = client;
         this.balance = new BigDecimal("0");
-        this.debtLimit = new BigDecimal(debtLimit);
-        this.accountNumber = setAccountNumber(accountNumberCounter);
+        if (debtLimit.signum() < 0){
+            throw new IllegalArgumentException("Enter limit without minus");
+        }
+        this.debtLimit = debtLimit;
+        this.accountNumber = generateAccountNumber(accountNumberCounter);
         accountNumberCounter++;
         client.addAccount(this);
     }
 
     public void deposit(BigDecimal b) {
-        if (isValidAmount(b)) {
-            balance = balance.add(b);
-            transactionCount++;
-            System.out.println("Deposit success");
-        }
+        validateAmount(b);
+        balance = balance.add(b);
+        transactionCount++;
+        System.out.println("Deposit success");
+
     }
 
     public void withdraw(BigDecimal b) {
-        if (isValidAmount(b) && balance.subtract(b).compareTo(debtLimit.negate()) >= 0) {
+        validateAmount(b);
+        if (balance.subtract(b).compareTo(debtLimit.negate()) >= 0) {
             balance = balance.subtract(b);
             transactionCount++;
             System.out.println("Withdraw success");
@@ -44,18 +50,28 @@ public class Account {
     }
 
     public void interestCalculation() {
-        BigDecimal interest = balance.multiply(INTEREST_RATE);
-        balance = balance.subtract(interest);
+        BigDecimal rate;
+        if (balance.signum() < 0) {
+            rate = INTEREST_RATE;
+        } else if (balance.compareTo(new BigDecimal("10000")) > 0) {
+            rate = SAVINGS_RATE;
+        } else {
+            return;
+        }
+        BigDecimal interest = balance.multiply(rate).divide(new BigDecimal("12"), 2, RoundingMode.HALF_UP);
+        balance = balance.add(interest);
     }
 
-    public boolean isValidAmount(BigDecimal b) {
+    private void validateAmount(BigDecimal b) {
         if (b == null) {
             throw new IllegalArgumentException("Amount cannot be null");
         }
         if (b.signum() <= 0) {
             throw new IllegalArgumentException("Amount must be greater than 0. Entered: " + b);
         }
-        return true;
+        if (b.stripTrailingZeros().scale() > 2) {
+            throw new IllegalArgumentException("Max 2 decimal places. Entered: " + b);
+        }
     }
 
     public Client getClient() {
@@ -78,7 +94,7 @@ public class Account {
         return accountNumber;
     }
 
-    public String setAccountNumber(int counter) {
+    private static String generateAccountNumber(int counter) {
         return "61 1090 1014 0000 0000 0000 %04d".formatted(counter);
     }
 
