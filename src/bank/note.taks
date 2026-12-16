@@ -1,0 +1,25 @@
+Zadanie: Rok w banku
+
+Bank obsługuje trzech nowych klientów. Symulacja trwa 12 miesięcy. Każdy miesiąc ma swój numer, a wynik każdego miesiąca
+ma być widoczny na konsoli.
+
+Pani Zofia jest emerytką i bardzo oszczędza. Ma jedno konto bez debetu. Na start wpłaca 9500 zł. Co miesiąc dostaje
+emeryturę 3200 zł, a na życie wydaje 2900 zł. W pewnym momencie roku jej saldo przekroczy próg, od którego bank zaczyna
+dopisywać odsetki. Na konsoli ma być widać, w którym miesiącu to się stało.
+
+Pan Marek żyje ponad stan. Ma konto z debetem 2000 zł. Zarabia 5000 zł miesięcznie, ale wydaje 5600 zł. W 7. miesiącu
+chce kupić telewizor za 1500 zł. Jeśli bank odmówi, ma się pojawić komunikat, że zakup się nie udał i dlaczego.
+Saldo Marka nie może zostać zmienione przez nieudaną operację.
+
+Pani Kasia ma dwa konta: osobiste (debet 500 zł) i oszczędnościowe (bez debetu). Zarabia 6000 zł, wydaje 4000 zł z
+osobistego, a co miesiąc przelewa 1500 zł z osobistego na oszczędnościowe. Przelew to wypłata z jednego konta i wpłata
+na drugie. Jeśli wypłata się nie uda, wpłata nie może się wykonać.
+
+Na koniec każdego miesiąca bank nalicza odsetki na wszystkich kontach.
+
+Po 12 miesiącach wydrukuj raport:
+
+saldo każdego konta (zamaskowany numer + kwota),
+najbogatsze konto każdego klienta,
+konto z największą liczbą transakcji u Kasi,
+wszystkie konta na minusie (u wszystkich klientów).
