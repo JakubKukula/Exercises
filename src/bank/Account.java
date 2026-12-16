@@ -81,7 +81,7 @@ public class Account {
             throw new IllegalArgumentException("Target account does not exist");
         }
         if (this == account) {
-            throw new IllegalStateException("This is than the same account");
+            throw new IllegalArgumentException("Source and target account cannot be the same");
         }
         if (withdraw(amount)) {
             account.deposit(amount);
