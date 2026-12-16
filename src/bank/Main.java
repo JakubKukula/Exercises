@@ -43,19 +43,19 @@ public class Main {
             withdrawOrReport(zofiaStandardAccount, new BigDecimal("2900")); // wydatki
 
             marekStandardAccount.deposit(new BigDecimal("5000")); // zarobki
-            withdrawOrReport(marekStandardAccount, new BigDecimal("5600")); // wydadki
+            withdrawOrReport(marekStandardAccount, new BigDecimal("5600")); // wydatki
 
             kasiaStandardAccount.deposit(new BigDecimal("6000")); // zarobki
-            withdrawOrReport(kasiaStandardAccount, new BigDecimal("4000")); // wydadki
+            withdrawOrReport(kasiaStandardAccount, new BigDecimal("4000")); // wydatki
             if (!kasiaStandardAccount.transferTo(kasiaSavingAccount, new BigDecimal("1500"))) {
                 System.out.println("Transfer failed in month: " + month);
             }
 
             if (month == 7) {
                 if (!marekStandardAccount.withdraw(new BigDecimal("1500"))) {
-                    System.out.println("Marek doesn't have enough money for TV in month: " + month);
+                    System.out.println("Marek doesn't have enough money for a TV in month: " + month);
                 } else {
-                    System.out.println("Marek bought a TV");
+                    System.out.println("Marek bought a TV in month: " + month);
                 }
             }
 
@@ -75,6 +75,9 @@ public class Main {
 
         Account richestAccount = null;
         for (Client client : clientList) {
+            if (client.getAccountList().isEmpty()) {
+                continue;
+            }
             Account account = client.findRichestAccount();
             if (richestAccount == null || account.getBalance().compareTo(richestAccount.getBalance()) > 0) {
                 richestAccount = account;
@@ -85,6 +88,9 @@ public class Main {
 
         Account mostTransactions = null;
         for (Client client : clientList) {
+            if (client.getAccountList().isEmpty()) {
+                continue;
+            }
             Account account = client.findAccountWithMostTransactions();
             if (mostTransactions == null || account.getTransactionCount() > mostTransactions.getTransactionCount()) {
                 mostTransactions = account;
@@ -97,13 +103,16 @@ public class Main {
         for (Client client : clientList) {
             accountsWithNegativeBalance.addAll(client.findAccountWithNegativeBalance());
         }
+        if (accountsWithNegativeBalance.isEmpty()){
+            System.out.println("Is: " + accountsWithNegativeBalance.size() + " accounts with negative balance");
+        }
         System.out.println(accountsWithNegativeBalance);
 
     }
 
-    public static void withdrawOrReport(Account account, BigDecimal amount) {
+    private static void withdrawOrReport(Account account, BigDecimal amount) {
         if (!account.withdraw(amount)) {
-            System.out.println(account.getClient() + ": do not have enough money to withdraw");
+            System.out.println(account.getClient().getFullName() + ": does have enough money to withdraw");
         }
     }
 }
