@@ -2,11 +2,13 @@ package interfacee;
 
 public interface Chargeable {
 
-    int getBatteryLvl();
+    double getBatteryLvl();
 
-    void charge(int percent);
+    void charge(double percent);
 
-    default boolean isLessThan20Percent() {
-        return getBatteryLvl() < 20;
+    int LOW_BATTERY = 20;
+
+    default boolean needsCharging() {
+        return getBatteryLvl() < LOW_BATTERY;
     }
 }
