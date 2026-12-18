@@ -4,10 +4,11 @@ import java.math.BigDecimal;
 
 public class ElectricVan extends Van implements Chargeable {
 
-    private double batteryLvl = 100;
+    private double batteryLvl;
 
-    public ElectricVan(String brand, String registrationNumber, double maxLoad) {
+    public ElectricVan(String brand, String registrationNumber, double maxLoad, double batteryLvl) {
         super(brand, registrationNumber, maxLoad);
+        this.batteryLvl = batteryLvl;
     }
 
     @Override
@@ -22,8 +23,9 @@ public class ElectricVan extends Van implements Chargeable {
         }
         if ((batteryLvl += percent) > 100) {
             batteryLvl = 100;
+        } else {
+            batteryLvl += percent;
         }
-        batteryLvl += percent;
     }
 
     @Override

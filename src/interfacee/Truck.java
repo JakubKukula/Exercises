@@ -5,10 +5,13 @@ import java.math.BigDecimal;
 public class Truck extends Vehicle implements CargoTransport {
 
     private final double maxLoad;
-    private double currencyLoad;
+    private double currentLoad;
 
     public Truck(String brand, String registrationNumber, double maxLoad) {
         super(brand, registrationNumber);
+        if (maxLoad <= 0) {
+            throw new IllegalArgumentException("Max load cannot be 0 or less");
+        }
         this.maxLoad = maxLoad;
     }
 
@@ -24,16 +27,21 @@ public class Truck extends Vehicle implements CargoTransport {
 
     @Override
     public double getCurrentLoad() {
-        return currencyLoad;
+        return currentLoad;
     }
 
     @Override
     public boolean addCargo(double loadWeight) {
-        return getFreeLoad() >= loadWeight;
+        if (getFreeLoad() < loadWeight) {
+            return false;
+        } else {
+            currentLoad += loadWeight;
+            return true;
+        }
     }
 
     @Override
     public String toString() {
-        return super.toString() + getMaxLoad();
+        return super.toString() + " " +  getMaxLoad();
     }
 }

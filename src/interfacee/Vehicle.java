@@ -9,11 +9,11 @@ public abstract class Vehicle {
     private String brand;
     private String registrationNumber;
 
-    public static Set<String> registrationList = new TreeSet<>();
+    private static Set<String> registrationList = new TreeSet<>();
 
     public Vehicle(String brand, String registrationNumber) {
         if (brand == null || brand.isBlank()) {
-            throw new IllegalArgumentException("Mark cannot be null or empty");
+            throw new IllegalArgumentException("Brand cannot be null or empty");
         }
         this.brand = brand;
         if (registrationNumber == null || registrationNumber.isBlank()) {

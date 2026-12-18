@@ -5,10 +5,13 @@ import java.math.BigDecimal;
 public class Van extends Vehicle implements CargoTransport{
 
     private final double maxLoad;
-    private double currencyLoad;
+    private double currentLoad;
 
     public Van(String brand, String registrationNumber, double maxLoad) {
         super(brand, registrationNumber);
+        if (maxLoad <= 0) {
+            throw new IllegalArgumentException("Max load cannot be 0 or less");
+        }
         this.maxLoad = maxLoad;
     }
 
@@ -24,7 +27,7 @@ public class Van extends Vehicle implements CargoTransport{
 
     @Override
     public double getCurrentLoad() {
-        return currencyLoad;
+        return currentLoad;
     }
 
     @Override
