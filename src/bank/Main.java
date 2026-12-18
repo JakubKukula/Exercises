@@ -104,15 +104,17 @@ public class Main {
             accountsWithNegativeBalance.addAll(client.findAccountWithNegativeBalance());
         }
         if (accountsWithNegativeBalance.isEmpty()){
-            System.out.println("Is: " + accountsWithNegativeBalance.size() + " accounts with negative balance");
+            System.out.println("No accounts with negative balance");
+        } else {
+            System.out.println(accountsWithNegativeBalance);
         }
-        System.out.println(accountsWithNegativeBalance);
+
 
     }
 
     private static void withdrawOrReport(Account account, BigDecimal amount) {
         if (!account.withdraw(amount)) {
-            System.out.println(account.getClient().getFullName() + ": does have enough money to withdraw");
+            System.out.println(account.getClient().getFullName() + ": does not have enough money to withdraw");
         }
     }
 }
