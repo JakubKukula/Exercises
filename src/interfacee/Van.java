@@ -32,7 +32,15 @@ public class Van extends Vehicle implements CargoTransport{
 
     @Override
     public boolean addCargo(double loadWeight) {
-        return getFreeLoad() >= loadWeight;
+        if (loadWeight <= 0) {
+            throw new IllegalArgumentException("Weight cannot be 0 or less");
+        }
+        if (getFreeLoad() < loadWeight) {
+            return false;
+        } else {
+            currentLoad += loadWeight;
+            return true;
+        }
     }
 
     @Override

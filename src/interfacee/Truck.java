@@ -32,6 +32,9 @@ public class Truck extends Vehicle implements CargoTransport {
 
     @Override
     public boolean addCargo(double loadWeight) {
+        if (loadWeight <= 0) {
+            throw new IllegalArgumentException("Weight cannot be 0 or less");
+        }
         if (getFreeLoad() < loadWeight) {
             return false;
         } else {
@@ -42,6 +45,6 @@ public class Truck extends Vehicle implements CargoTransport {
 
     @Override
     public String toString() {
-        return super.toString() + " " +  getMaxLoad();
+        return super.toString() + " " + getMaxLoad();
     }
 }

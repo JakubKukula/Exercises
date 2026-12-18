@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.Set;
 import java.util.TreeSet;
 
-public abstract class Vehicle {
+public abstract class Vehicle implements Comparable<Vehicle>{
 
     private String brand;
     private String registrationNumber;
@@ -37,6 +37,11 @@ public abstract class Vehicle {
 
     public static Set<String> getRegistrationList() {
         return new TreeSet<>(registrationList);
+    }
+
+    @Override
+    public int compareTo(Vehicle o) {
+        return this.costPerKm().compareTo(o.costPerKm());
     }
 
     @Override

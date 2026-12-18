@@ -8,6 +8,9 @@ public class ElectricVan extends Van implements Chargeable {
 
     public ElectricVan(String brand, String registrationNumber, double maxLoad, double batteryLvl) {
         super(brand, registrationNumber, maxLoad);
+        if (batteryLvl < 0 || batteryLvl > 100) {
+            throw new IllegalArgumentException("Battery level must be from 0 to 100");
+        }
         this.batteryLvl = batteryLvl;
     }
 
@@ -21,7 +24,7 @@ public class ElectricVan extends Van implements Chargeable {
         if (percent <= 0) {
             throw new IllegalArgumentException("Charge percent cannot be 0 or less");
         }
-        if ((batteryLvl += percent) > 100) {
+        if (batteryLvl + percent > 100) {
             batteryLvl = 100;
         } else {
             batteryLvl += percent;
