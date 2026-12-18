@@ -13,20 +13,20 @@ public class Company {
         this.vehicleList = new ArrayList<>(vehicles);
     }
 
-    public BigDecimal allFreeLoad() {
-        BigDecimal result = BigDecimal.ZERO;
+    public double allFreeLoad() {
+        double result = 0;
         for (Vehicle vehicle : vehicleList) {
-            if (vehicle instanceof CargoTransport) {
-                result = result.add(new BigDecimal(((CargoTransport) vehicle).getFreeLoad()));
+            if (vehicle instanceof CargoTransport cargo) {
+                result += cargo.getFreeLoad();
             }
         }
         return result;
     }
 
-    public List<Vehicle> vehiclesWhoseNeedCharring() {
+    public List<Vehicle> vehiclesNeedingCharging() {
         List<Vehicle> result = new ArrayList<>();
         for (Vehicle vehicle : vehicleList) {
-            if (vehicle instanceof Chargeable && ((Chargeable) vehicle).needsCharging()) {
+            if (vehicle instanceof Chargeable chargeable && chargeable.needsCharging()) {
                 result.add(vehicle);
             }
         }

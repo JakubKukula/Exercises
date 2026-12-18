@@ -45,6 +45,6 @@ public class Truck extends Vehicle implements CargoTransport {
 
     @Override
     public String toString() {
-        return super.toString() + " " + getMaxLoad();
+        return super.toString();
     }
 }
